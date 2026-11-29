@@ -13,7 +13,7 @@
       setTimeout(() => document.documentElement.classList.remove('intro-pending'), 6000);
     }
   </script>
-  <link rel="stylesheet" href="style.css?v=20261128-1">
+  <link rel="stylesheet" href="style.css?v=20261130-1">
   <script src="intro.js?v=20261127-21" defer></script>
   <script src="game.js?v=20261127-5" defer></script>
 </head>
@@ -131,10 +131,46 @@
       </div>
     </section>
     <section class="project-section" id="timeline" aria-labelledby="timeline-title">
-      <p class="section-label">TOK RAZVOJA PROJEKTA</p>
-      <h2 id="timeline-title">TIMELINE / REALIZACIJA</h2>
-      <p>Pogledaj kako One More Bunker dobija oblik, od prvog menija do novih protivnika.</p>
-      <p class="timeline-notice">Uskoro stiže ceo timeline.</p>
+      <div class="timeline-intro">
+        <p class="section-label">TOK RAZVOJA PROJEKTA</p>
+        <h2 id="timeline-title">Time-Line <span>Realizacije</span></h2>
+        <p>Pogledaj kako One More Bunker dobija oblik, od prvog menija do novih protivnika.</p>
+        <div class="timeline-art" aria-hidden="true"></div>
+      </div>
+      <ol class="timeline-track">
+        <li class="milestone milestone--complete">
+          <time datetime="2026-11-10">10.11.2026.</time>
+          <h3>Formiranje Tima</h3>
+          <ul class="milestone-tasks">
+            <li>Naziv Projekta<span class="task-status status-done">Zavrseno</span></li>
+            <li>Opis Projekta<span class="task-status status-done">Zavrseno</span></li>
+            <li>Main Menu<span class="task-status status-done">Zavrseno</span></li>
+            <li>Settings<span class="task-status status-done">Zavrseno</span></li>
+            <li>Treiler<span class="task-status status-done">Zavrseno</span></li>
+          </ul>
+        </li>
+        <li class="milestone milestone--current">
+          <time datetime="2026-11-30">30.11.2026.</time>
+          <h3>Objavljivanje Sajta</h3>
+          <ul class="milestone-tasks">
+            <li>Muzika<span class="task-status status-active">U toku</span></li>
+            <li>Prvi Nivo<span class="task-status status-planned">Planirano</span></li>
+            <li>Zavrsetak Prvih Nivoa<span class="task-status status-planned">Planirano</span></li>
+          </ul>
+        </li>
+        <li class="milestone milestone--future">
+          <time datetime="2026-12-31">31.12.2026.</time>
+          <h3>Objavljivanje Demoa</h3>
+          <ul class="milestone-tasks">
+            <li>Zavrsetak Ostalih Nivoa<span class="task-status status-planned">Planirano</span></li>
+            <li>Testiranje<span class="task-status status-planned">Planirano</span></li>
+          </ul>
+        </li>
+        <li class="milestone milestone--future">
+          <time datetime="2026-02-28">28.02.2026.</time>
+          <h3>Objavljivanje Finalne Verzije</h3>
+        </li>
+      </ol>
     </section>
     <section class="project-section" id="tim" aria-labelledby="team-title">
       <p class="section-label">KREATORI PROJEKTA</p>

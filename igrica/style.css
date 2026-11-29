@@ -897,13 +897,55 @@ body.tlr-intro-active { overflow: hidden; }
 .project-section h2 { margin: 0; font: 700 clamp(2rem, 5vw, 4rem)/1.06 var(--game-type); }
 .project-section > p { max-width: 65ch; line-height: 1.65; color: #d3d1c7; }
 .project-section .section-label { margin: 0 0 12px; color: var(--game-amber); font: 700 .78rem/1.4 monospace; letter-spacing: .15em; }
-.project-section .timeline-notice {
-  margin: 28px 0 0;
-  padding: 14px 20px;
-  border: 1px solid #a889526b;
-  border-left: 3px solid var(--game-amber);
-  background: #171810e8;
-  color: #e7d1a5;
+#timeline {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.35fr);
+  align-items: start;
+  gap: clamp(32px, 6vw, 88px);
+}
+.timeline-intro { position: sticky; top: 36px; }
+.timeline-intro h2 { font-size: clamp(2.6rem, 5vw, 4.5rem); }
+.timeline-intro h2 span { display: block; color: var(--game-amber); font-size: .55em; margin-top: .16em; letter-spacing: .035em; }
+.timeline-intro > p:last-of-type { max-width: 36ch; color: #d3d1c7; line-height: 1.7; }
+.timeline-art {
+  height: clamp(110px, 13vw, 180px);
+  margin-top: 28px;
+  border-block: 1px solid #65604f;
+  background: linear-gradient(90deg, #15171119, #12150f66), url('assets/blast-doors.jpg') center 62% / cover;
+}
+.timeline-track { list-style: none; padding: 0 0 0 22px; margin: 0; position: relative; }
+.timeline-track::before { content: ''; position: absolute; left: 4px; top: 30px; bottom: 0; width: 1px; background: linear-gradient(#a7b99a, #caa260 48%, #595d53 75%, transparent); }
+.milestone {
+  --marker: #9da397;
+  position: relative;
+  padding: clamp(18px, 3vw, 30px);
+  background: linear-gradient(115deg, #242925, #191c19);
+  border: 1px solid #53594f;
+}
+.milestone + .milestone { margin-top: 20px; }
+.milestone--complete { --marker: #acc49d; }
+.milestone--current { --marker: var(--game-amber); border-color: #8b7653; background: linear-gradient(115deg, #302e25, #1d201b); }
+.milestone::before {
+  content: ''; position: absolute; left: -24px; top: 25px; width: 9px; height: 9px;
+  background: var(--marker); border: 2px solid #161914; outline: 1px solid var(--marker); transform: rotate(45deg);
+}
+.milestone time { font: 700 .84rem/1.4 monospace; color: var(--marker); letter-spacing: .09em; }
+.milestone h3 { margin: 6px 0 0; color: #f1eddf; font: 650 clamp(1.4rem, 2.3vw, 2rem)/1.15 Bahnschrift, 'Segoe UI', sans-serif; }
+.milestone-tasks { margin: 18px 0 0; padding: 0; list-style: none; }
+.milestone-tasks li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid #45493e; color: #e2e0d6; }
+.milestone-tasks li:last-child { padding-bottom: 0; }
+.task-status { flex: none; display: inline-flex; gap: 7px; align-items: center; font: 600 .8rem/1.5 monospace; }
+.task-status::before { content: ''; width: 7px; height: 7px; border: 1px solid currentColor; border-radius: 50%; }
+.status-done { color: #b2c9a3; }
+.status-done::before { background: currentColor; }
+.status-active { color: #efc77f; }
+.status-active::before { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+.status-planned { color: #b8bcb1; }
+@media (max-width: 760px), (max-height: 520px) {
+  #timeline { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .timeline-intro { position: static; }
+  .timeline-intro h2 span { display: inline; }
+  .timeline-art { height: 85px; margin-top: 18px; }
 }
 #tim, #mreze {
   width: 100%;
