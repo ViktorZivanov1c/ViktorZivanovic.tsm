@@ -1,8 +1,9 @@
 (() => {
   const intro = document.querySelector('.tlr-intro');
-  const content = document.querySelector('main');
+  const content = document.querySelector('#game-page');
   if (!intro || !content) return;
 
+  const skip = intro.querySelector('.intro-skip');
   const logo = intro.querySelector('.tlr-intro-logo');
   const studio = intro.querySelector('.tlr-studio-source');
   const studioLogo = intro.querySelector('.tlr-studio-logo');
@@ -68,9 +69,16 @@
     window.clearTimeout(timeout);
     motion.removeEventListener('change', onMotionChange);
     window.removeEventListener('pagehide', finish);
+    window.removeEventListener('keydown', onKeyDown);
     document.body.classList.remove('tlr-intro-active');
     content.inert = false;
+    const restoreFocus = intro.contains(document.activeElement);
     intro.remove();
+    if (restoreFocus) content.querySelector('main').focus({ preventScroll: true });
+  }
+
+  function onKeyDown(event) {
+    if (event.key === 'Escape') finish();
   }
 
   function onMotionChange(event) {
@@ -98,7 +106,7 @@
     }
   }
 
-  if (motion.matches || !logo || !studio || !studioLogo || !sparks) return finish();
+  if (window.location.hash || motion.matches || !logo || !studio || !studioLogo || !sparks) return finish();
 
   buildFragments();
 
@@ -108,6 +116,8 @@
   document.documentElement.classList.remove('intro-pending');
   motion.addEventListener('change', onMotionChange);
   window.addEventListener('pagehide', finish);
+  window.addEventListener('keydown', onKeyDown);
+  skip.addEventListener('click', finish, { once: true });
   intro.addEventListener('animationend', (event) => {
     if (event.target === intro && event.animationName === 'tlr-intro-exit') finish();
   });
