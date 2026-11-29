@@ -1,4 +1,18 @@
 (() => {
+  const mapDialog = document.querySelector('.map-dialog');
+  if (typeof mapDialog?.showModal === 'function') {
+    for (const link of document.querySelectorAll('.map-open')) {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        mapDialog.showModal();
+      });
+    }
+    mapDialog.addEventListener('click', event => {
+      if (event.target === mapDialog) mapDialog.close();
+    });
+  }
+
   const summary = document.querySelector('.timeline-readout');
   const tasks = document.querySelectorAll('.milestone-tasks .task-status');
   if (summary && tasks.length) {

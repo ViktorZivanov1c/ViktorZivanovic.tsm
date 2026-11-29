@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>One More Bunker — Zvanični sajt</title>
   <meta name="description" content="One More Bunker je postapokaliptični 2D piksel platformer. Traži zalihe, savladaj čuvare bunkera i pronađi nestalu ćerku.">
-  <meta name="theme-color" content="#11100e">
+  <meta name="theme-color" content="#0d1111">
   <link rel="preload" as="image" href="assets/blast-doors.jpg" media="(prefers-reduced-motion: no-preference)" fetchpriority="high">
   <script>
     if (!location.hash && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
@@ -14,9 +14,9 @@
       setTimeout(() => document.documentElement.classList.remove('intro-pending'), 6000);
     }
   </script>
-  <link rel="stylesheet" href="style.css?v=20261130-3">
+  <link rel="stylesheet" href="style.css?v=20261130-4">
   <script src="intro.js?v=20261130-3" defer></script>
-  <script src="game.js?v=20261130-3" defer></script>
+  <script src="game.js?v=20261130-4" defer></script>
 </head>
 <body class="game-page">
   <div class="tlr-intro" hidden>
@@ -89,11 +89,13 @@
     </header>
     <main id="sadrzaj" tabindex="-1">
     <section class="game-hero" aria-labelledby="game-title">
-      <img class="game-hero-image" src="assets/bunker-key-art.jpg" alt="" fetchpriority="high">
+      <picture class="hero-picture">
+        <source media="(max-width: 620px)" srcset="assets/bunker-entrance-mobile.jpg">
+        <img class="game-hero-image" src="assets/bunker-entrance.jpg" alt="" width="1672" height="941" fetchpriority="high">
+      </picture>
       <div class="site-width game-hero-content">
-        <p class="section-label">The Last Ration predstavlja</p>
-        <h1 id="game-title">One More <span>Bunker</span></h1>
-        <p class="hero-lead">Od bunkera do bunkera, kroz svet koji je progutala zaraza. Kad začuješ glas nestale ćerke preko radija, krećeš za jedinim tragom koji imaš.</p>
+        <h1 id="game-title"><img src="assets/one-more-bunker.png" alt="One More Bunker" width="2172" height="724"></h1>
+        <p class="hero-lead">Godinu dana posle nestanka ćerke, njen glas probija se kroz šum radija. Jedan broj bunkera je sve što imaš.</p>
         <div class="game-actions">
           <a class="game-button" href="#prica">Otkrij priču</a>
           <a class="hero-track" href="#timeline">Prati razvoj <span aria-hidden="true">↓</span></a>
@@ -103,16 +105,16 @@
     </section>
     <div class="game-facts">
       <div class="site-width facts-inner">
-        <p><strong>2D piksel platformer</strong><span>Žanr</span></p>
-        <p><strong>PC</strong><span>Platforma</span></p>
-        <p><strong>U razvoju</strong><span>Status</span></p>
+        <p>2D piksel platformer</p>
+        <p>PC</p>
+        <p><span aria-hidden="true"></span> U razvoju</p>
       </div>
     </div>
     <section class="game-story" id="prica" aria-labelledby="game-story-title">
       <div class="site-width game-story-inner">
         <div class="game-story-copy">
           <p class="section-label">Priča</p>
-          <h2 id="game-story-title">Jedan broj.<br><em>Jedan trag.</em></h2>
+          <h2 id="game-story-title">Godinu dana<br><em>tišine.</em></h2>
           <div class="game-story-text">
             <p>Prve noći zombi apokalipse, dok grad tone u haos, zaraženi ugrize tvoju ćerku. Naoružani ljudi je odvode pre nego što stigneš da dođeš do nje. Ostaješ sam u bunkeru, bez ikakvog traga o tome gde su je odveli.</p>
             <p>Godinu dana kasnije, dok ti zalihe ponestaju, kroz šum radija začuješ njen glas. Stiže da izgovori samo broj bunkera pre nego što se veza prekine. Pretražuješ stare mape, ali tog broja nema ni na jednoj.</p>
@@ -123,16 +125,27 @@
           <img src="assets/shadow-wall.jpg" width="1536" height="1024" loading="lazy" alt="Senka devojčice sa medom na zidu bunkera">
           <figcaption>Ilustracija iz sveta igre</figcaption>
         </figure>
-        <a class="story-map" href="assets/radio-map.jpg" target="_blank" rel="noopener" aria-label="Otvori mapu u punoj veličini u novom tabu">
-          <img src="assets/radio-map.jpg" width="1672" height="941" loading="lazy" alt="Na mapi su označeni bunkeri B-04 i B-12. Uz zaokruženu šumu stoji rukom napisana beleška: Čula se jasno. Bunker 17?">
-          <span>Pogledaj mapu <span aria-hidden="true">↗</span></span>
-        </a>
-        <div class="story-mechanics">
-          <h3>Preživi do sledećeg bunkera.</h3>
-          <p>Savladavaš prepreke, skupljaš zalihe i istraživanjem pronalaziš bolju opremu za borbu protiv zombija. Na kraju svake faze čeka te čuvar bunkera. Pobeda ti donosi zalihe potrebne do narednog vremenskog skoka.</p>
-        </div>
       </div>
     </section>
+    <section class="map-chapter" aria-labelledby="map-title">
+      <div class="site-width map-inner">
+        <div class="story-mechanics">
+          <h2 id="map-title">Bunker 17<span>?</span></h2>
+          <p>Pretraži napuštena skloništa, skupi zalihe i pronađi bolju opremu. Na kraju svake faze čeka te čuvar bunkera. Pobeda ti kupuje vreme do sledećeg vremenskog skoka.</p>
+          <a class="map-open" href="assets/radio-map.jpg" target="_blank" rel="noopener">Otvori terensku mapu</a>
+        </div>
+        <a class="story-map map-open" href="assets/radio-map.jpg" target="_blank" rel="noopener" aria-label="Otvori terensku mapu">
+          <img src="assets/radio-map.jpg" width="1672" height="941" loading="lazy" alt="Stara karta sa rukom napisanom beleškom „Bunker 17?“">
+        </a>
+      </div>
+    </section>
+    <dialog class="map-dialog" aria-labelledby="map-dialog-title">
+      <div class="map-dialog-header">
+        <h2 id="map-dialog-title">Terenska mapa</h2>
+        <form method="dialog"><button type="submit" autofocus>Zatvori <span aria-hidden="true">×</span></button></form>
+      </div>
+      <img src="assets/radio-map.jpg" width="1672" height="941" loading="lazy" alt="Na mapi su označeni B-04 i B-12, a uz zaokruženu šumu stoji „Čula se jasno. Bunker 17?“">
+    </dialog>
     <section class="site-width project-section" id="timeline" aria-labelledby="timeline-title">
       <div class="timeline-intro">
         <div class="timeline-cover">
