@@ -1,18 +1,4 @@
 (() => {
-  const mapDialog = document.querySelector('.map-dialog');
-  if (typeof mapDialog?.showModal === 'function') {
-    for (const link of document.querySelectorAll('.map-open')) {
-      link.addEventListener('click', event => {
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        mapDialog.showModal();
-      });
-    }
-    mapDialog.addEventListener('click', event => {
-      if (event.target === mapDialog) mapDialog.close();
-    });
-  }
-
   const summary = document.querySelector('.timeline-readout');
   const tasks = document.querySelectorAll('.milestone-tasks .task-status');
   if (summary && tasks.length) {
@@ -49,7 +35,7 @@
       const url = new URL(value);
       if (!['https:', 'http:'].includes(url.protocol)) continue;
       card.href = url.href;
-      card.hidden = false;
+      card.removeAttribute('aria-disabled');
     } catch {
       // Neispravna adresa ostavlja samo ovu karticu neaktivnom.
     }
@@ -58,15 +44,16 @@
   // UNESI YOUTUBE LINK ZA ZVANIČNU NAJAVU OVDE (ostavi prazno dok nije dostupan).
   const OFFICIAL_TRAILER_URL = '';
 
-  const trailer = document.getElementById('official-trailer');
-  if (!trailer || !OFFICIAL_TRAILER_URL.trim()) return;
+  const button = document.getElementById('official-trailer');
+  if (!button || !OFFICIAL_TRAILER_URL.trim()) return;
 
   try {
     const url = new URL(OFFICIAL_TRAILER_URL);
     const isYouTube = ['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be'].includes(url.hostname);
     if (url.protocol !== 'https:' || !isYouTube) return;
-    trailer.href = url.href;
-    trailer.hidden = false;
+    button.href = url.href;
+    button.removeAttribute('aria-disabled');
+    button.removeAttribute('title');
   } catch {
     // Dugme ostaje neaktivno dok se ne unese ispravna YouTube adresa.
   }
