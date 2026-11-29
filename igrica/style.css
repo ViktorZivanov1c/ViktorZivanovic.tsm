@@ -903,16 +903,28 @@ body.tlr-intro-active { overflow: hidden; }
   align-items: start;
   gap: clamp(32px, 6vw, 88px);
 }
-.timeline-intro { position: sticky; top: 36px; }
-.timeline-intro h2 { font-size: clamp(2.6rem, 5vw, 4.5rem); }
-.timeline-intro h2 span { display: block; color: var(--game-amber); font-size: .55em; margin-top: .16em; letter-spacing: .035em; }
-.timeline-intro > p:last-of-type { max-width: 36ch; color: #d3d1c7; line-height: 1.7; }
-.timeline-art {
-  height: clamp(110px, 13vw, 180px);
-  margin-top: 28px;
-  border-block: 1px solid #65604f;
-  background: linear-gradient(90deg, #15171119, #12150f66), url('assets/blast-doors.jpg') center 62% / cover;
+.timeline-intro {
+  --inset: clamp(18px, 2vw, 30px);
+  position: sticky; top: 24px; overflow: hidden;
+  border: 1px solid #716651; background: #171b18;
+  box-shadow: 0 14px 34px #0006;
 }
+.timeline-cover { padding: var(--inset); background: linear-gradient(125deg, #303630, #181d19 75%); }
+.timeline-cover .section-label { border-left: 3px solid currentColor; padding-left: 9px; }
+.timeline-intro h2 { font: 700 clamp(2.2rem, 4.1vw, 3.8rem)/1 Bahnschrift, 'Arial Narrow', sans-serif; letter-spacing: -.045em; }
+.timeline-intro h2 span { display: block; color: #e1bb7c; }
+.timeline-map {
+  height: clamp(150px, 28vh, 310px); margin: 20px calc(0px - var(--inset)) 0;
+  background: linear-gradient(180deg, #161b180c 65%, #181d19), url('assets/radio-map.jpg') 68% 54% / cover;
+}
+.timeline-deck { margin: 12px 0 0; color: #dfdfd3; line-height: 1.55; }
+.timeline-readout { padding: 20px var(--inset); border-top: 1px solid #4e554b; background: #111612; }
+.timeline-count { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; color: #c9cec1; }
+.timeline-count strong { color: #f1ead7; font: 600 2rem/1 Bahnschrift, sans-serif; }
+.timeline-meter { display: flex; gap: 4px; margin: 15px 0 12px; }
+.timeline-meter i { flex: 1; height: 6px; background: currentColor; }
+.timeline-meter .status-planned { background: #434b41; }
+.timeline-key { display: flex; flex-wrap: wrap; gap: 6px 14px; font: 600 .77rem/1.5 monospace; }
 .timeline-track { list-style: none; padding: 0 0 0 22px; margin: 0; position: relative; }
 .timeline-track::before { content: ''; position: absolute; left: 4px; top: 30px; bottom: 0; width: 1px; background: linear-gradient(#a7b99a, #caa260 48%, #595d53 75%, transparent); }
 .milestone {
@@ -944,8 +956,7 @@ body.tlr-intro-active { overflow: hidden; }
 @media (max-width: 760px), (max-height: 520px) {
   #timeline { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .timeline-intro { position: static; }
-  .timeline-intro h2 span { display: inline; }
-  .timeline-art { height: 85px; margin-top: 18px; }
+  .timeline-map { height: clamp(135px, 35vw, 215px); }
 }
 #tim, #mreze {
   width: 100%;

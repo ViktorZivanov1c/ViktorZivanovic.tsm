@@ -13,9 +13,9 @@
       setTimeout(() => document.documentElement.classList.remove('intro-pending'), 6000);
     }
   </script>
-  <link rel="stylesheet" href="style.css?v=20261130-1">
+  <link rel="stylesheet" href="style.css?v=20261130-2">
   <script src="intro.js?v=20261127-21" defer></script>
-  <script src="game.js?v=20261127-5" defer></script>
+  <script src="game.js?v=20261130-2" defer></script>
 </head>
 <body class="game-page">
   <div class="tlr-intro" aria-hidden="true" hidden>
@@ -132,10 +132,17 @@
     </section>
     <section class="project-section" id="timeline" aria-labelledby="timeline-title">
       <div class="timeline-intro">
-        <p class="section-label">TOK RAZVOJA PROJEKTA</p>
-        <h2 id="timeline-title">Time-Line <span>Realizacije</span></h2>
-        <p>Pogledaj kako One More Bunker dobija oblik, od prvog menija do novih protivnika.</p>
-        <div class="timeline-art" aria-hidden="true"></div>
+        <div class="timeline-cover">
+          <p class="section-label">TOK RAZVOJA PROJEKTA</p>
+          <h2 id="timeline-title">Time-Line <span>Realizacije</span></h2>
+          <div class="timeline-map" aria-hidden="true"></div>
+          <p class="timeline-deck">Pogledaj kako One More Bunker dobija oblik, od prvog menija do novih protivnika.</p>
+        </div>
+        <div class="timeline-readout" hidden>
+          <div class="timeline-count"><strong data-completed></strong><span>završenih zadataka</span></div>
+          <div class="timeline-meter" aria-hidden="true"></div>
+          <div class="timeline-key"></div>
+        </div>
       </div>
       <ol class="timeline-track">
         <li class="milestone milestone--complete">
