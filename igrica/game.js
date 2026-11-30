@@ -25,7 +25,7 @@
   const MEDIA_URLS = {
     youtube: 'https://www.youtube.com/channel/UCSE_VmHStXz35PAXVsmA34w',
     instagram: '',
-    tiktok: ''
+    tiktok: 'https://www.tiktok.com/@thelastration.bunker'
   };
 
   for (const card of document.querySelectorAll('[data-network]')) {
@@ -41,8 +41,8 @@
     }
   }
 
-  // UNESI YOUTUBE LINK ZA ZVANIČNU NAJAVU OVDE (ostavi prazno dok nije dostupan).
-  const OFFICIAL_TRAILER_URL = '';
+  // YouTube link za zvaničnu najavu.
+  const OFFICIAL_TRAILER_URL = 'https://www.youtube.com/watch?v=NoKU7ZDVWEU';
 
   const button = document.getElementById('official-trailer');
   if (!button || !OFFICIAL_TRAILER_URL.trim()) return;
